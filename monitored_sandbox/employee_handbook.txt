@@ -1,0 +1,1 @@
+CyberSentinel Corp Security Policy: Never share credentials or disable endpoint defense.

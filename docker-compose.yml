@@ -1,0 +1,22 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+    ports:
+      - "8000:8000"
+      - "2222:2222"
+    volumes:
+      - ./data:/app/data
+      - ./monitored_sandbox:/app/monitored_sandbox
+      - ./quarantine:/app/quarantine
+      - ./honeypot_logs:/app/honeypot_logs
+
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
